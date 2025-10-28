@@ -1,0 +1,29 @@
+<div class="container">
+  <h1 class="title">🌤️ Current Weather </h1>
+
+  <form (ngSubmit)="getWeather()">
+    <input
+      [(ngModel)]="city"
+      name="city"
+      placeholder="Enter city name"
+      class="input-field"
+      required
+    />
+    <button type="submit" class="search-btn">Get Weather</button>
+  </form>
+
+  <div *ngIf="weatherData" class="weather-section">
+    <h2>{{ weatherData.location.name }}, {{ weatherData.location.country }}</h2>
+
+    <div class="weather-details">
+      <p><strong>Temperature:</strong> {{ weatherData.current.temperature }} °C</p>
+      <p><strong>Condition:</strong> {{ weatherData.current.weather_descriptions[0] }}</p>
+    </div>
+
+    <div class="weather-icon">
+      <img [src]="weatherData.current.weather_icons[0]" alt="Weather icon" />
+    </div>
+  </div>
+
+  <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+</div>
